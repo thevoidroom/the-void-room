@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>THE VOID ROOM</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #08090c;
+  color: #e8e8ec;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #25262b;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.lang {
+  background: transparent;
+  border: 1px solid #777;
+  color: #ddd;
+  padding: 9px 17px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.symbol {
+  width: 130px;
+  height: 130px;
+  border: 1px solid #888;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  box-shadow: 0 0 45px #7772;
+}
+
+.symbol span {
+  font-size: 65px;
+  color: #c9cbd1;
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 75px);
+  letter-spacing: 8px;
+  font-weight: 300;
+}
+
+.subtitle {
+  color: #92939b;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.description {
+  color: #aaaab2;
+  margin-top: 28px;
+  line-height: 1.8;
+  max-width: 480px;
+  font-size: 15px;
+}
+
+.enter {
+  margin-top: 40px;
+  padding: 15px 38px;
+  border: 1px solid #aeb0b8;
+  background: transparent;
+  color: white;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.enter:hover {
+  background: #e5e5e8;
+  color: #08090c;
+}
+
+.about {
+  text-align: center;
+  padding: 70px 20px;
+  border-top: 1px solid #25262b;
+}
+
+.about h2 {
+  letter-spacing: 5px;
+  font-size: 20px;
+}
+
+.about p {
+  margin: 25px auto;
+  max-width: 500px;
+  color: #92939b;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid #25262b;
+  color: #65666e;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+[dir="rtl"] {
+  font-family: Arial, sans-serif;
+}
+
+[dir="rtl"] h1 {
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  header { padding: 0 20px; }
+  .logo { font-size: 15px; letter-spacing: 2px; }
+  .symbol { width: 110px; height: 110px; }
+  h1 { letter-spacing: 4px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE VOID ROOM</div>
+  <button class="lang" onclick="toggleLanguage()">العربية</button>
+</header>
+
+<main>
+<section class="hero">
+  <div class="symbol"><span>◉</span></div>
+
+  <h1>THE VOID ROOM</h1>
+
+  <div class="subtitle" id="subtitle">
+    BEYOND THE ORDINARY
+  </div>
+
+  <p class="description" id="description">
+    A place beyond identity.
+    A world without limits.
+    Enter the unknown.
+  </p>
+
+  <button class="enter" id="enter"
+    onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    ENTER
+  </button>
+</section>
+
+<section class="about" id="about">
+  <h2 id="aboutTitle">WELCOME TO THE VOID</h2>
+  <p id="aboutText">
+    Not everything needs a name.
+    Not everyone needs to be known.
+    This is your space.
+  </p>
+</section>
+</main>
+
+<footer>
+  THE VOID ROOM © 2026
+</footer>
+
+<script>
+let arabic = false;
+
+function toggleLanguage() {
+  arabic = !arabic;
+
+  document.documentElement.lang = arabic ? "ar" : "en";
+  document.body.dir = arabic ? "rtl" : "ltr";
+
+  document.querySelector(".lang").textContent =
+    arabic ? "ENGLISH" : "العربية";
+
+  document.getElementById("subtitle").textContent =
+    arabic ? "ما وراء المألوف" : "BEYOND THE ORDINARY";
+
+  document.getElementById("description").textContent =
+    arabic
+    ? "مكان يتجاوز الهوية. عالم بلا حدود. ادخل إلى المجهول."
+    : "A place beyond identity. A world without limits. Enter the unknown.";
+
+  document.getElementById("enter").textContent =
+    arabic ? "ادخل" : "ENTER";
+
+  document.getElementById("aboutTitle").textContent =
+    arabic ? "مرحباً بك في الفراغ" : "WELCOME TO THE VOID";
+
+  document.getElementById("aboutText").textContent =
+    arabic
+    ? "ليس كل شيء يحتاج إلى اسم. وليس الجميع بحاجة إلى أن يكونوا معروفين. هذه مساحتك."
+    : "Not everything needs a name. Not everyone needs to be known. This is your space.";
+}
+</script>
+
+</body>
+</html>
